@@ -376,16 +376,21 @@ $('#try-chat').onclick=()=>{
 
 // Both the catalog and consultation board use the chat's current demo calendar.
 const sheet=$('#service-info')
-const compare=$('.compare'), controls=[...document.querySelectorAll('.photo-controls button')]
-function photo(after){
-  compare.classList.toggle('after',after)
-  compare.setAttribute('aria-label',after?'Улыбка после чистки':'Улыбка до чистки')
-  controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===after)))
+const comparison=$('.compare input')
+function changeComparison(){
+  const value=comparison.value
+  $('.compare').style.setProperty('--split',value+'%')
+  comparison.setAttribute('aria-valuetext','До '+value+'%, после '+(100-value)+'%')
 }
-controls.forEach((b,i)=>b.onclick=()=>photo(Boolean(i)))
-let startX
-compare.onpointerdown=e=>{startX=e.clientX;compare.setPointerCapture(e.pointerId)}
-compare.onpointerup=e=>{if(Math.abs(startX-e.clientX)>20)photo(startX>e.clientX);else photo(!compare.classList.contains('after'))}
+comparison.value=100
+comparison.oninput=changeComparison
+changeComparison()
+const phases=[...document.querySelectorAll('.steps-nav button')]
+phases.forEach((button,index)=>button.onclick=()=>{
+  phases.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)))
+  document.querySelectorAll('.dream-content>div').forEach((item,i)=>item.hidden=i!==index)
+  $('#sleep').dataset.phase=index
+})
 document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{
   $('#list').classList.toggle('rows',btn.dataset.view==='rows')
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))

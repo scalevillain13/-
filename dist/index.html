@@ -60,15 +60,28 @@
 </div><button class="primary" data-book="5">Записаться за 1 500 ₽</button>
 </div><div class="visit-photo"><img loading="lazy" src="visit.jpg" alt="Девочка знакомится с детским стоматологом"><span><svg><use href="#cal"/></svg>Первичная консультация</span></div>
 </section>
-<section id="sleep"><div class="wrap block duo"><img loading="lazy" src="sleep.webp" alt="Спящий зубик на облаке"><div><div class="hint">Для родителей</div><h2>Лечение<br>во сне</h2>
-<p>Во время лечения под общей анестезией ребёнок спит. На консультации детский стоматолог обсудит с вами объём лечения и возможные альтернативы.</p>
-<p>Вместе с анестезиологом вы обсудите риски и подготовку. Решение о возможности анестезии принимает врач после оценки здоровья ребёнка.</p>
-<strong>Анестезия — от 15 000 ₽ за первый час</strong><small>Пример расчёта. Стоматологические процедуры оплачиваются отдельно.</small>
-<button class="primary" data-book="5">Записаться на консультацию</button></div></div></section>
+<section id="sleep">
+<div class="night wrap">
+<div class="dream-art" aria-hidden="true">
+<svg class="orbit" viewBox="0 0 600 510"><ellipse cx="300" cy="250" rx="290" ry="138" transform="rotate(-32 300 250)" stroke="#b4bffb" stroke-dasharray="4 10" stroke-width="2" fill="none"/><circle cx="74" cy="319" r="10" fill="#ffb5ce"/><circle cx="510" cy="105" r="8" fill="#ffdb78"/></svg>
+<img src="sleep.webp" alt="" loading="lazy"><span class="zzz">z<span>z</span><em>z</em></span>
+</div>
+<div class="dream-title"><div class="hint">Памятка для родителей</div><h2>Лечение<br><em>во сне</em></h2>
+<p>Пока ребёнок спит под общей анестезией, стоматолог лечит зубы, а анестезиолог следит за состоянием ребёнка.</p></div>
+<div class="dream-panel"><div class="steps-nav" role="group" aria-label="Этапы лечения во сне">
+<button aria-pressed="true">До лечения</button><button aria-pressed="false">Во сне</button><button aria-pressed="false">После</button></div>
+<div class="dream-content" aria-live="polite">
+<div><h3>Сначала знакомимся</h3><p>Стоматолог составит план лечения. Анестезиолог оценит здоровье ребёнка, обсудит с вами риски и альтернативы и даст индивидуальные инструкции по подготовке.</p></div>
+<div hidden><h3>Кто будет рядом?</h3><p>За дыханием, пульсом и уровнем кислорода следит команда анестезиолога. Стоматолог работает по плану, который вы обсудили на консультации.</p></div>
+<div hidden><h3>Время проснуться</h3><p>После лечения ребёнок остаётся под наблюдением. Врач объяснит, когда можно ехать домой, как ухаживать за зубами и в каких случаях обращаться за помощью.</p></div>
+</div></div>
+<div class="dream-ticket"><div><strong>от 15 000 ₽</strong><span>за первый час анестезии</span></div><p>Пример цены. Лечение зубов оплачивается отдельно. Начните с консультации за 1 500 ₽.</p><button class="primary" data-book="5">Записаться на консультацию</button></div>
+</div></section>
 <section class="shade"><div class="wrap duo">
-<div class="photos"><div class="compare" role="img" aria-label="Улыбка до чистки"><div class="photo-strip"><img src="compare.webp" alt="" draggable="false"><img src="compare.webp" alt="" draggable="false"></div></div>
-<div class="photo-controls"><button aria-pressed="true">До</button><button aria-pressed="false">После</button></div></div>
-<div><div class="hint">До и после</div><h2>Улыбка<br>после чистки</h2><p>Листайте фото или нажмите «После», чтобы сравнить улыбку до и после профессиональной гигиены.</p><small>ИИ-иллюстрация для демосайта. Реальный результат лечения может отличаться.</small><button class="primary" data-book="1">Записаться на чистку</button></div>
+<div class="compare"><div class="before"></div><span>До</span><span>После</span>
+<div class="divider"><b><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M11 5L4 12L11 19M21 5L28 12L21 19"/></svg></b></div>
+<input type="range" min="0" max="100" value="100" autocomplete="off" aria-label="Сравнить фото до и после чистки"></div>
+<div><div class="hint">До и после</div><h2>Улыбка<br>после чистки</h2><p>Потяните за ручку влево, чтобы увидеть улыбку после профессиональной гигиены.</p><small>ИИ-иллюстрация для демосайта. Реальный результат лечения может отличаться.</small><button class="primary" data-book="1">Записаться на чистку</button></div>
 </div></section>
 <section id="doctors" class="wrap block"><div class="hint">Команда</div><h2>Наши врачи</h2><div id="staff"></div></section>
 <section id="times" class="wrap">
