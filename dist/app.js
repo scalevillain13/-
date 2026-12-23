@@ -326,31 +326,51 @@ document.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{
 $('#clear-estimate').onclick=()=>{counts.fill(0);updateEstimate()}
 updateEstimate()
 
-// Three original loops. The hero and record player share one audio context.
-const mixes=[
-  {title:'Утро в Хамовниках',style:'Лоу-фай',bpm:88,shift:0},
-  {title:'Мягкий свет',style:'Эмбиент',bpm:64,shift:-5},
-  {title:'После шести',style:'Диско',bpm:114,shift:3}
+// Fictional examples for the demo clinic.
+const stories=[
+  ['Вера','Профгигиена','Перед чисткой я попросила Анну объяснять, что она делает. А под конец так расслабилась в наушниках, что даже не заметила, как закончился мой плейлист.'],
+  ['Антон','Консультация хирурга','Шёл к Михаилу с целым списком вопросов про имплантацию. На приёме разобрали всё по шагам. Особенно помогло, что цену каждого этапа записали отдельно.'],
+  ['Ольга','Исправление прикуса','Долго сомневалась, стоит ли ставить брекеты во взрослом возрасте. Елена показала на модели, как они крепятся, и дала мне время подумать.'],
+  ['Лев','Лечение кариеса','Записался вечером через чат. Утром пришлось поменять время, и я сделал это прямо в метро. Когда приехал, Анна уже ждала меня.']
 ]
-let mix=0
-$('#grooves').innerHTML=Array.from({length:36},(_,i)=>`<circle cx="200" cy="200" r="${88+i*3}" opacity="${i%7===0?1:.52}"/>`).join('')
-$('#tracks').innerHTML=mixes.map(m=>`<button aria-pressed="false"><span class="play-icon"></span><b>${m.title}</b><small>${m.style}</small></button>`).join('')
-const trackButtons=[...document.querySelectorAll('#tracks button')]
-trackButtons.forEach((b,i)=>b.onclick=()=>{
-  if(i!==mix){silence();mix=i}
-  toggleMusic()
-})
-function updatePlayer(playing){
-  $('#radio').classList.toggle('on',playing)
-  trackButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(playing&&i===mix)))
+let currentStory=0
+$('#story').innerHTML=stories.map(([name,topic,quote])=>
+  `<div class="slide"><blockquote>«${quote}»</blockquote><div class="author"><b>${name}</b><span>${topic}</span></div></div>`
+).join('')
+function showStory(index){
+  currentStory=(index+stories.length)%stories.length
+  document.querySelectorAll('#story .slide').forEach((el,i)=>el.setAttribute('aria-hidden',String(i!==currentStory)))
+  document.querySelectorAll('#pages button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===currentStory)))
 }
+stories.forEach(([name],i)=>{
+  const button=document.createElement('button')
+  button.setAttribute('aria-label','Отзыв — '+name)
+  button.onclick=()=>showStory(i)
+  $('#pages').append(button)
+})
+$('#prev').onclick=()=>showStory(currentStory-1)
+$('#next').onclick=()=>showStory(currentStory+1)
+showStory(0)
+
+const contactDemo=$('#contact-demo')
+document.querySelectorAll('[data-channel]').forEach(link=>link.onclick=e=>{
+  e.preventDefault()
+  $('#channel-name').textContent=link.dataset.channel
+  contactDemo.showModal()
+})
+$('#contact-demo .dismiss').onclick=()=>contactDemo.close()
+$('#try-chat').onclick=()=>{
+  contactDemo.close()
+  $('header .assistant').click()
+}
+
+// Original loop for the hero headphones.
 const soundButton=$('.sound'), mascot=$('.tooth')
 let audio,timer
 function silence(){
   clearInterval(timer)
   if(audio)audio.close()
   audio=null
-  updatePlayer(false)
   $('.art').classList.remove('playing')
   $('.soundLabel').textContent='Включить звук'
   mascot.setAttribute('aria-label','Включить музыку')
@@ -366,8 +386,7 @@ function toggleMusic(){
     $('.soundLabel').textContent='Звук недоступен'
     return
   }
-  updatePlayer(true)
-  const {bpm,shift}=mixes[mix]
+  const bpm=88
   $('.art').classList.add('playing')
   $('.soundLabel').textContent='Выключить звук'
   mascot.setAttribute('aria-label','Выключить музыку')
@@ -380,7 +399,7 @@ function toggleMusic(){
   function tone(midi,at,level,length,kind='sine'){
     const oscillator=audio.createOscillator(), envelope=audio.createGain()
     oscillator.type=kind
-    oscillator.frequency.value=440*2**((midi+shift-69)/12)
+    oscillator.frequency.value=440*2**((midi-69)/12)
     if(!midi){
       oscillator.frequency.setValueAtTime(135,at)
       oscillator.frequency.exponentialRampToValueAtTime(47,at+.08)
@@ -396,18 +415,11 @@ function toggleMusic(){
   function loop(){
     while(next<audio.currentTime+.2){
       const [bass,...notes]=chords[Math.floor(step/8)], beat=step%8
-      if(mix===1){
-        if(!beat)notes.forEach((n,i)=>tone(n,next+.14*i,.12,6))
-        if(beat%2===0)tone(notes[beat/2]+12,next,.055,2.7)
-        if(beat===0)tone(bass,next,.2,4.5)
-      }else{
-        const disco=mix===2
-        if((disco?[1,3,5,7]:[0,3,6]).includes(beat))notes.forEach((note,i)=>tone(note,next+i*.014,.078,disco?.54:2.1,'triangle'))
-        if(beat===0||beat===5||disco&&beat===3)tone(bass+(beat===3?12:0),next,.31,1.3)
-        if(beat%(disco?2:4)===0)tone(0,next,.39,.33)
-        if(beat%2===1)tone(103,next,.019,.08,'triangle')
-        if(lead[step])tone(lead[step],next,.105,disco?.63:1.4)
-      }
+      if([0,3,6].includes(beat))notes.forEach((note,i)=>tone(note,next+i*.014,.078,2.1,'triangle'))
+      if(beat===0||beat===5)tone(bass,next,.31,1.3)
+      if(beat%4===0)tone(0,next,.39,.33)
+      if(beat%2===1)tone(103,next,.019,.08,'triangle')
+      if(lead[step])tone(lead[step],next,.105,1.4)
       next+=30/bpm
       step=(step+1)%lead.length
     }
@@ -507,3 +519,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderSche
 new IntersectionObserver(([entry])=>{
   document.body.classList.toggle('calculating',entry.isIntersecting)
 }).observe($('.receipt'))
+
+new IntersectionObserver(([entry])=>{
+  document.body.classList.toggle('at-contacts',entry.isIntersecting)
+}).observe($('#contacts'))
