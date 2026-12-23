@@ -450,3 +450,35 @@ blockquote{margin:0;max-width:31em;font-size:clamp(1.2rem,1.75vw,1.95rem);font-w
 #story .slide{grid-area:1 / 1}
 #story .slide[aria-hidden=true]{visibility:hidden}
 body.at-contacts .float{display:none}
+.tooth{cursor:default;transform:none}
+.tooth:hover{transform:none}
+.fees{padding-bottom:7vw}
+.fees h2,#sleep h2{margin-bottom:.4em}
+.fees p{max-width:45em}
+#tiers{margin:28px 0 16px}
+.tier{width:100%;text-align:left;padding:22px 0;border-top:1px solid #720c2a44;font-size:clamp(1rem,1.7vw,2rem)}
+.tier:last-child{border-bottom:1px solid #720c2a44}
+.tier b{margin-right:auto;font-family:var(--title);letter-spacing:-.04em}
+.tier .expand{background:var(--pink)}
+.tier:hover .expand{background:var(--wine);color:white}
+#sleep{background:#e4e6ff}
+#sleep img{display:block;width:94%;max-width:470px;margin:auto}
+#sleep p{margin-bottom:18px;font-size:clamp(1rem,1.22vw,1.3rem)}
+#sleep small,.fees small{display:block;font-size:.95rem;margin-top:8px}
+#sleep button{margin-top:24px}
+.compare{cursor:ew-resize;touch-action:pan-y;background:none}
+.photo-strip{display:flex;height:100%;transition:transform .4s}
+.photo-strip:before,.photo-strip:after{content:'';flex:0 0 100%;background:url(compare.jpg) center top / auto 201% no-repeat}
+.photo-strip:after{background-position:center bottom}
+.after .photo-strip{transform:translateX(-100%)}
+.photo-controls{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.photo-controls button{border-radius:40px;padding:12px 30px;background:white}
+.photo-controls [aria-pressed=true]{color:white;background:var(--wine)}
+footer .wrap.foot:not(aside){display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;align-items:start;gap:28px}
+.foot>div{display:grid;gap:12px;justify-items:start}
+.foot p{font-size:1rem}
+.foot b{font:700 1rem var(--title);margin-bottom:10px}
+@media(max-width:1100px){footer .wrap.foot:not(aside){grid-template-columns:1fr 1fr}}
+@media(max-width:850px){#sleep img{max-width:290px}}
+@media(max-width:730px){.glint,.track svg,.sculpture svg,.story-photo svg{display:none}.track span{margin-right:32px}.fees{padding-bottom:62px}.tier{gap:8px}.tier .expand{width:28px;font-size:1.2rem}.place{font-size:.68rem}.tier b{font-size:.88rem}}
+@media(max-width:570px){footer .wrap.foot:not(aside){grid-template-columns:1fr 1fr;gap:32px 12px;font-size:.88rem}.foot>div:first-child,.foot>div:last-child{grid-column:span 2}.foot b{font-size:.88rem}}

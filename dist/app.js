@@ -1,26 +1,29 @@
 'use strict'
 const $ = s => document.querySelector(s)
 const doctors = [
-  {name:'Анна Соколова',role:'Стоматолог-терапевт',years:'9 лет',match:/соколов|анн[еуаы]|терапевт/},
-  {name:'Михаил Орлов',role:'Хирург-имплантолог',years:'14 лет',match:/орлов|михаил|хирург|имплантолог/},
+  {name:'Анна Соколова',role:'Детский стоматолог',years:'9 лет',match:/соколов|анн[еуаы]|терапевт/},
+  {name:'Михаил Орлов',role:'Детский хирург',years:'14 лет',match:/орлов|михаил|хирург/},
   {name:'Елена Волкова',role:'Ортодонт',years:'8 лет',match:/волков|елен[еуаы]|ортодонт/}
 ]
-const tooth='M24 10C14 3 3 8 7 22L12 39Q15 46 19 39L22 30Q24 25 26 30L29 39Q33 46 36 39L41 22Q46 1 24 10Z'
 const services=[
-  ['Лечение кариеса','от 5 900 ₽',0,'Осмотр, обезболивание и восстановление одного зуба пломбой.','кариес|пломб|лечени|лечить|вылеч|полеч|дырк',tooth+' M16 13Q19 17 25 16'],
-  ['Профгигиена','6 500 ₽',0,'Ультразвуковая чистка, Air Flow и полировка всех зубов.','гигиен|чистк|чистку|чистить|камн|налет|air ?flow|эйр', 'M21 11C11 4 3 12 7 23L12 39Q15 46 19 39L22 30Q24 25 26 30L29 39Q33 46 36 39L40 25M34 3Q35 13 44 14Q35 15 34 24Q33 15 24 14Q33 13 34 3Z'],
-  ['Имплантация','от 39 000 ₽',1,'Установка одного импланта. Коронка оплачивается отдельно.','имплант(?!олог)|вставить зуб','M10 19Q3 0 24 8Q46 0 38 19Z M16 21L21 42H27L32 21M15 27L33 24M17 33L31 30M19 39L29 36'],
-  ['Исправление прикуса','от 85 000 ₽',2,'Установка металлических брекетов на одну челюсть. Срок и полную стоимость врач уточнит после осмотра.','прикус|брекет|брэкэт|ровн|крив|выпрям',tooth+' M2 21H19M29 21H46M19 16H29V26H19Z'],
-  ['Удаление зуба','от 4 500 ₽',1,'Простое удаление одного зуба с анестезией. Сложность определяет хирург.','удал|вырва|мудрост|восьмер','M24 14C14 7 3 12 7 24L12 39Q15 46 19 39L22 32Q24 27 26 32L29 39Q33 46 36 39L41 24Q46 5 24 14ZM24 3V9M13 3L16 7M35 3L32 7'],
-  ['Консультация','1 500 ₽',0,'Первичный осмотр, беседа с врачом и план лечения. Снимки оплачиваются отдельно.','консульт|осмотр|первич|провер|диагност','M31 17A13 13 0 1 1 5 17A13 13 0 1 1 31 17ZM27 27L42 42Q46 41 45 38L31 24M11 17Q12 11 18 10']
-].map(([name,price,doc,detail,pattern,path])=>({name,price,doc,detail,match:new RegExp(pattern),path}))
-const objectStyle=i=>'--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*100+'%'
-$('#list').innerHTML=services.map((s,i)=>`<button class="offer tone-${i}" data-id="${i}" aria-haspopup="dialog">
-  <b>${s.name}</b>
+  ['Лёгкий кариес','3 900 ₽',0,'Обработка поверхностного участка и восстановление эмали. Стоимость за один зуб.','кариес|пломб|лечени|лечить|вылеч|полеч|дырк'],
+  ['Профгигиена','3 500 ₽',0,'Чистка зубов, полировка и подбор домашнего ухода для ребёнка.','гигиен|чистк|чистить|камн|налет'],
+  ['Герметизация','1 900 ₽',0,'Очистка и нанесение защитного покрытия на бороздки одного жевательного зуба.','герметиз|фиссур'],
+  ['Исправление прикуса','от 25 000 ₽',2,'Изготовление и установка ортодонтической пластинки на одну челюсть. Срок и полную стоимость врач уточнит после осмотра.','прикус|брекет|ровн|крив|пластинк'],
+  ['Удаление молочного зуба','от 2 900 ₽',1,'Удаление одного молочного зуба с местной анестезией. Сложность определяет хирург.','удал|вырва'],
+  ['Консультация','1 500 ₽',0,'Знакомство, первичный осмотр и план лечения. Снимки оплачиваются отдельно.','консульт|осмотр|первич|провер|диагност'],
+  ['Средний кариес','5 500 ₽',0,'Обезболивание, обработка поражённой части зуба и установка пломбы. Цена за один зуб.','средн'],
+  ['Глубокий кариес','7 200 ₽',0,'Обезболивание, обработка глубокой полости, защитный слой и пломба. Без лечения каналов. Цена за один зуб.','глубок']
+].map(([name,price,doc,detail,pattern])=>({name,price,doc,detail,match:new RegExp(pattern)}))
+const caries=[0,6,7]
+$('#tiers').innerHTML=caries.map(i=>`<button class="tier" data-id="${i}"><b>${services[i].name}</b><span>${services[i].price}</span><span class="expand">+</span></button>`).join('')
+const objectStyle=id=>{const i=id===2?5:id>=6?0:id;return '--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*100+'%'}
+$('#list').innerHTML=services.slice(0,6).map((s,i)=>`<button class="offer tone-${i}" data-id="${i}" aria-haspopup="dialog">
+  <b>${i===0?"Лечение кариеса":s.name}</b>
   <span class="sculpture"><svg aria-hidden="true"><use href="#spark"/></svg><i class="object" style="${objectStyle(i)}"></i><svg aria-hidden="true"><use href="#spark"/></svg></span>
-  <span class="cost">${s.price}</span><span class="expand" aria-hidden="true">+</span>
+  <span class="cost">${i===0?"от ":""}${s.price}</span><span class="expand" aria-hidden="true">+</span>
 </button>`).join('')
-$('.track').innerHTML=Array(4).fill(['Терапия','Гигиена','Ортодонтия','Имплантация','Хирургия','Диагностика'].map(s=>`<span>${s}<svg><use href="#spark"/></svg></span>`).join('')).join('')
+$('.track').innerHTML=Array(4).fill(['Терапия','Гигиена','Ортодонтия','Профилактика','Хирургия','Диагностика'].map(s=>`<span>${s}<svg><use href="#spark"/></svg></span>`).join('')).join('')
 $('#staff').innerHTML=doctors.map((d,i)=>`<article><div class="portrait" style="background-position-x:${50*i}%"></div><h3>${d.name}</h3><p class="bio">${d.role} · Стаж ${d.years}</p><button data-doctor="${i}">Записаться к врачу</button></article>`).join('')
 const menu=$('#menu'), nav=$('nav'), chat=$('dialog'), log=$('#log'), input=$('form input')
 function toggleNav(open){
@@ -69,7 +72,7 @@ function predict(text){
   }
   return intent
 }
-const key='forma.demo.v1'
+const key='forma.kids.v1'
 let volatile=[], persistent=true
 function bookings(){
   try{
@@ -220,7 +223,7 @@ function respond(t){
   if(state.pending && /^(да|подтверждаю|подтвердить( запись)?|запиши(те)?|бронируй|ок)[!.]?$/.test(t))return confirmSlot()
   if(state.pending && /^(нет|отмена|не надо|не хочу|отменить)$/.test(t))return welcome('Хорошо, ничего не меняю.')
   const intent=predict(t)
-  const req=parseRequest(t)
+  const req=parseRequest(t.replace(/\d+\s*(лет|год[ау]?|месяц[а-я]*)/g,''))
   const when=Object.keys(req).length>0
   const hits=services.flatMap((s,i)=>s.match.test(t)?[i]:[])
   const d=doctors.findIndex(doc=>doc.match.test(t))
@@ -229,9 +232,16 @@ function respond(t){
   if(/отмен|перенес|перенос|мои зап|моя зап|моя брон|когда я зап/.test(t)||intent==='manage')return manage()
   if(/метро|адрес|находитесь|добратьс|контакт|телефон/.test(t)||intent==='address'||intent==='hours'||/работаете|открыт/.test(t))
     return say('Москва, ул. Остоженка, 42, метро «Парк культуры». Открыты ежедневно с 9:00 до 21:00. В демо доступна только онлайн-запись.',[book,main])
-  if(/ребен|детск|детей/.test(t))return say('В «Форме» принимают только взрослых.',[main])
+
   if(/болит|болят|бол[ьи]|отек|опух|кровь|таблет|лекар|диагноз|что делать|антибиот/.test(t))
     return say('Я помогаю с записью. Оценить симптомы и назначить лечение может только врач. Для обращения за помощью свяжитесь с реальной клиникой. На этом сайте запись учебная.',[['Посмотреть врачей',team],main])
+  if(/во сне|наркоз|анестези|седац/.test(t))return say('Общая анестезия — от 15 000 ₽ за первый час. Лечение оплачивается отдельно. Возможность и риски обсуждают с врачом. Записать на предварительную консультацию за 1 500 ₽?',[['Консультация',()=>service(5)],main])
+  if(/кариес|пломб|средн|глубок|легк/.test(t)){
+    const level=/глубок/.test(t)?7:/средн/.test(t)?6:/легк|поверхност/.test(t)?0:null
+    if(level===null)return say('Цена за один зуб зависит от глубины кариеса. Её определит врач на осмотре.',[...caries.map(i=>[services[i].name+' · '+services[i].price,()=>service(i,req)]),['Осмотр',()=>service(5,req)],main])
+    hits.splice(0,hits.length,level)
+  }
+  if(!hits.length&&!bookNow&&/ребен|детск|детей|возраст/.test(t))return say('Мы принимаем детей с первого зуба до 18 лет. На первом приёме знакомим ребёнка с кабинетом и проводим осмотр вместе с родителями.',[book,main])
   if(/винир|коронк|канал|протез|отбел|элайнер|снимок|рентген/.test(t)&&!hits.length)
     return say('Этой услуги нет в демопрайсе. Могу показать доступные услуги или записать на консультацию.',[['Услуги и цены',prices],['Консультация',()=>service(5)],main])
   if(hits.length>1&&hits.includes(5))hits.splice(hits.indexOf(5),1)
@@ -286,10 +296,10 @@ window.addEventListener('hashchange',openChatLink)
 openChatLink()
 
 // Cost estimate, using the same prices as the catalog and assistant.
-const estimateOrder=[5,1,0,2,3,4]
-const limits=[32,1,32,2,32,1]
-const units=['за зуб','за процедуру','за имплант','за челюсть','за зуб','за визит']
-const counts=[0,0,0,0,0,1]
+const estimateOrder=[5,1,0,6,7,2,3,4]
+const limits=[32,1,32,2,32,1,32,32]
+const units=['за зуб','за процедуру','за зуб','за челюсть','за зуб','за визит','за зуб','за зуб']
+const counts=[0,0,0,0,0,1,0,0]
 const rub=n=>n.toLocaleString('ru-RU')+' ₽'
 $('#amounts').innerHTML=estimateOrder.map(i=>{
   const s=services[i]
@@ -328,10 +338,10 @@ updateEstimate()
 
 // Fictional examples for the demo clinic.
 const stories=[
-  ['Вера','Профгигиена','Перед чисткой я попросила Анну объяснять, что она делает. А под конец так расслабилась в наушниках, что даже не заметила, как закончился мой плейлист.'],
-  ['Антон','Консультация хирурга','Шёл к Михаилу с целым списком вопросов про имплантацию. На приёме разобрали всё по шагам. Особенно помогло, что цену каждого этапа записали отдельно.'],
-  ['Ольга','Исправление прикуса','Долго сомневалась, стоит ли ставить брекеты во взрослом возрасте. Елена показала на модели, как они крепятся, и дала мне время подумать.'],
-  ['Лев','Лечение кариеса','Записался вечером через чат. Утром пришлось поменять время, и я сделал это прямо в метро. Когда приехал, Анна уже ждала меня.']
+  ['Вера','Профгигиена','Сын сначала почистил зубы игрушечному дракончику, потом сам забрался в кресло. Дома теперь показывает нам, как держать щётку.'],
+  ['Антон','Консультация хирурга','Дочка волновалась из-за молочного зуба. Михаил ответил на все её вопросы и договорился с ней о знаке для паузы.'],
+  ['Ольга','Исправление прикуса','Елена показала сыну, как надевать пластинку. Перед уходом он сам всё повторил и выбрал цвет футляра.'],
+  ['Лев','Лечение кариеса','Записал дочку через чат. Когда в школе перенесли занятия, выбрал другое время прямо с телефона.']
 ]
 let currentStory=0
 $('#story').innerHTML=stories.map(([name,topic,quote])=>
@@ -364,77 +374,18 @@ $('#try-chat').onclick=()=>{
   $('header .assistant').click()
 }
 
-// Original loop for the hero headphones.
-const soundButton=$('.sound'), mascot=$('.tooth')
-let audio,timer
-function silence(){
-  clearInterval(timer)
-  if(audio)audio.close()
-  audio=null
-  $('.art').classList.remove('playing')
-  $('.soundLabel').textContent='Включить звук'
-  mascot.setAttribute('aria-label','Включить музыку')
-  for(const btn of [soundButton,mascot])btn.setAttribute('aria-pressed','false')
-}
-function toggleMusic(){
-  if(audio)return silence()
-  try{
-    audio=new AudioContext()
-    const active=audio
-    audio.resume().catch(()=>{if(audio===active)silence()})
-  }catch{
-    $('.soundLabel').textContent='Звук недоступен'
-    return
-  }
-  const bpm=88
-  $('.art').classList.add('playing')
-  $('.soundLabel').textContent='Выключить звук'
-  mascot.setAttribute('aria-label','Выключить музыку')
-  for(const btn of [soundButton,mascot])btn.setAttribute('aria-pressed','true')
-  const chords=[[41,57,60,64,67],[40,55,59,62,67],[38,53,57,60,64],[43,55,59,62,65]]
-  const lead=[76,0,72,0,0,69,67,0,71,0,0,67,0,0,64,67,69,0,72,0,76,0,74,0,0,71,0,67,0,62,0,0]
-  const bus=audio.createGain()
-  bus.gain.value=.38
-  bus.connect(audio.destination)
-  function tone(midi,at,level,length,kind='sine'){
-    const oscillator=audio.createOscillator(), envelope=audio.createGain()
-    oscillator.type=kind
-    oscillator.frequency.value=440*2**((midi-69)/12)
-    if(!midi){
-      oscillator.frequency.setValueAtTime(135,at)
-      oscillator.frequency.exponentialRampToValueAtTime(47,at+.08)
-    }
-    envelope.gain.setValueAtTime(0,at)
-    envelope.gain.linearRampToValueAtTime(level,at+.018)
-    envelope.gain.exponentialRampToValueAtTime(.0001,at+length)
-    oscillator.connect(envelope).connect(bus)
-    oscillator.start(at)
-    oscillator.stop(at+length)
-  }
-  let next=audio.currentTime+.04,step=0
-  function loop(){
-    while(next<audio.currentTime+.2){
-      const [bass,...notes]=chords[Math.floor(step/8)], beat=step%8
-      if([0,3,6].includes(beat))notes.forEach((note,i)=>tone(note,next+i*.014,.078,2.1,'triangle'))
-      if(beat===0||beat===5)tone(bass,next,.31,1.3)
-      if(beat%4===0)tone(0,next,.39,.33)
-      if(beat%2===1)tone(103,next,.019,.08,'triangle')
-      if(lead[step])tone(lead[step],next,.105,1.4)
-      next+=30/bpm
-      step=(step+1)%lead.length
-    }
-  }
-  loop()
-  timer=setInterval(loop,70)
-}
-soundButton.onclick=mascot.onclick=toggleMusic
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio)silence()})
-window.addEventListener('pagehide',silence)
-
 // Both the catalog and consultation board use the chat's current demo calendar.
 const sheet=$('#service-info')
-const compare=$('.compare input')
-compare.oninput=()=>$('.compare').style.setProperty('--split',compare.value+'%')
+const compare=$('.compare'), controls=[...document.querySelectorAll('.photo-controls button')]
+function photo(after){
+  compare.classList.toggle('after',after)
+  compare.setAttribute('aria-label',after?'Улыбка после чистки':'Улыбка до чистки')
+  controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===after)))
+}
+controls.forEach((b,i)=>b.onclick=()=>photo(Boolean(i)))
+let startX
+compare.onpointerdown=e=>{startX=e.clientX;compare.setPointerCapture(e.pointerId)}
+compare.onpointerup=e=>{if(Math.abs(startX-e.clientX)>20)photo(startX>e.clientX);else photo(!compare.classList.contains('after'))}
 document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{
   $('#list').classList.toggle('rows',btn.dataset.view==='rows')
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
@@ -457,7 +408,7 @@ function timeButtons(parent,serviceId,d,options){
 }
 function showService(i){
   const s=services[i],d=s.doc
-  $('.preview').className='preview tone-'+i
+  $('.preview').className='preview tone-'+(i>=6?0:i)
   $('.preview .object').style.cssText=objectStyle(i)
   $('#service-name').textContent=s.name
   $('#cost').textContent=s.price
@@ -482,7 +433,7 @@ sheet.onclick=e=>{
   const r=sheet.getBoundingClientRect()
   if(e.target===sheet&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))sheet.close()
 }
-document.querySelectorAll('.offer').forEach(btn=>btn.onclick=()=>showService(+btn.dataset.id))
+document.querySelectorAll('.offer,.tier').forEach(btn=>btn.onclick=()=>btn.matches('.offer[data-id="0"]')?$('#caries').scrollIntoView():showService(+btn.dataset.id))
 let selectedDay
 function renderSchedule(){
   const dates=days().filter(day=>doctors.some((_,d)=>slots(day,d).length)).slice(0,5)
