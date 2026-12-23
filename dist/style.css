@@ -482,3 +482,6 @@ footer .wrap.foot:not(aside){display:grid;grid-template-columns:1.35fr 1fr 1fr 1
 @media(max-width:850px){#sleep img{max-width:290px}}
 @media(max-width:730px){.glint,.track svg,.sculpture svg,.story-photo svg{display:none}.track span{margin-right:32px}.fees{padding-bottom:62px}.tier{gap:8px}.tier .expand{width:28px;font-size:1.2rem}.place{font-size:.68rem}.tier b{font-size:.88rem}}
 @media(max-width:570px){footer .wrap.foot:not(aside){grid-template-columns:1fr 1fr;gap:32px 12px;font-size:.88rem}.foot>div:first-child,.foot>div:last-child{grid-column:span 2}.foot b{font-size:.88rem}}
+.photo-strip{user-select:none;-webkit-user-select:none}
+.photo-strip img{height:200%;object-position:center}
+.photo-strip img+img{transform:translateY(-50%);object-position:center}
