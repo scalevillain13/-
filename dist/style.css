@@ -207,7 +207,7 @@ dialog{inset:0;margin:auto}.float{bottom:15px;right:15px;font-size:.85rem;paddin
 .offer .cost{font-size:clamp(1.05rem,1.43vw,1.6rem);font-weight:800;letter-spacing:-.04em}
 .expand,.dismiss{display:grid;place-items:center;line-height:1;width:clamp(42px,3.55vw,60px);aspect-ratio:1;border-radius:50%;font:400 2rem/1 Arial;background:white;transition:.3s}
 .sculpture{display:grid;place-items:center;grid-column:span 2;width:100%;height:clamp(158px,16vw,280px);position:relative;margin:6px 0}
-.object{display:block;aspect-ratio:1;background-image:url(objects.png);background-size:300% 200%;background-repeat:no-repeat;background-position:var(--x) var(--y);height:100%;transition:transform .45s cubic-bezier(.15,.76,.25,1.3)}
+.object{display:block;aspect-ratio:1;background-image:url(objects.webp);background-size:300% 200%;background-repeat:no-repeat;background-position:var(--x) var(--y);height:100%;transition:transform .45s cubic-bezier(.15,.76,.25,1.3)}
 .sculpture svg{position:absolute;color:white;left:8%;top:20%;width:13%;height:20%;transition:transform .4s}
 .sculpture svg:last-child{left:82%;top:60%;width:8%}
 .offer:hover .object,.offer:focus-visible .object{transform:rotate(-8deg) scale(1.08)}
@@ -468,8 +468,8 @@ body.at-contacts .float{display:none}
 #sleep button{margin-top:24px}
 .compare{cursor:ew-resize;touch-action:pan-y;background:none}
 .photo-strip{display:flex;height:100%;transition:transform .4s}
-.photo-strip:before,.photo-strip:after{content:'';flex:0 0 100%;background:url(compare.jpg) center top / auto 201% no-repeat}
-.photo-strip:after{background-position:center bottom}
+.photo-strip img{display:block;width:100%;height:100%;flex:none;object-fit:cover;object-position:center top;pointer-events:none}
+.photo-strip img+img{object-position:center bottom}
 .after .photo-strip{transform:translateX(-100%)}
 .photo-controls{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .photo-controls button{border-radius:40px;padding:12px 30px;background:white}
