@@ -1,0 +1,111 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>Форма — стоматология в Москве</title>
+<meta name="description" content="Познакомьтесь с врачами, узнайте цены и попробуйте запись через ИИ-ассистента. Демоклиника студии Vanlav."><meta name="robots" content="noindex"><meta property="og:image" content="https://forma-dent-vanlav.vercel.app/tooth.png"><meta property="og:title" content="Форма — стоматология с ИИ-ассистентом"><meta property="og:description" content="Узнайте цены, выберите врача и попробуйте демозапись прямо в чате. Проект Vanlav Studio."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 48 48"><path d="M24 7C15-1 0 5 4 20l5 18c2 8 9 8 11 0l2-9q2-6 4 0l2 9c2 8 9 8 11 0l5-18C48 5 33-1 24 7Z" fill="currentColor"/><path d="M14 15q10 12 20 0" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="bot" viewBox="0 0 52 52"><path fill="currentColor" d="M26 0C31 0 31 12 36 15S52 20 52 26 40 33 36 37 31 52 26 52 19 41 15 37 0 32 0 26 12 19 16 15 21 0 26 0"/><path d="M18 26q8 11 16 0" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4m8-4v4M3 11h18M8 16h3"/></g></symbol>
+<symbol id="spark" viewBox="0 0 100 100"><path d="M50 0Q55 45 100 50Q55 55 50 100Q45 55 0 50Q45 45 50 0" fill="currentColor"/></symbol></defs></svg>
+<div class="cover">
+<header class="wrap"><a class="brand" href="#" aria-label="Форма, главная"><svg><use href="#logo"/></svg>форма</a>
+<nav><a href="#services">Услуги и цены</a><a href="#doctors">Врачи</a><a href="#about">О клинике</a><a href="#contacts">Контакты</a></nav>
+<button class="assistant" data-chat><svg><use href="#bot"/></svg>ИИ-ассистент</button><button id="menu" aria-label="Меню" aria-expanded="false">☰</button></header>
+<section class="hero wrap">
+<div class="intro">
+<div class="place"><span></span>Стоматология в Москве</div>
+<h1>Улыбка<br>в <span>форме<svg viewBox="0 0 405 44" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8C92 42 273 39 395 4Q402 5 400 12C300 47 103 58 6 16Q0 10 5 8Z" fill="currentColor"/></svg></span></h1>
+</div>
+<div class="art">
+<svg class="glint g1"><use href="#spark"/></svg><svg class="glint g2"><use href="#spark"/></svg><svg class="glint g3"><use href="#spark"/></svg><svg class="glint g4"><use href="#spark"/></svg>
+<button class="tooth" aria-label="Включить музыку" aria-pressed="false" tabindex="-1"><img src="tooth.png" alt="Фарфоровый зуб в красных очках и наушниках" fetchpriority="high"></button>
+<button class="sound" aria-pressed="false"><svg viewBox="0 0 62 49" class="pen"><path d="M3 3Q13 37 58 39M43 27L58 39L43 46"/></svg><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span class="soundLabel">Включить звук</span></button>
+</div>
+<div class="lead">
+<p>Лечим зубы под любимую музыку. От&nbsp;первого осмотра до&nbsp;новой улыбки — в&nbsp;вашем ритме.</p>
+<div class="actions"><button class="primary" data-book=""><svg><use href="#cal"/></svg>Записаться на приём</button><a class="price-link" href="#services">Услуги и цены</a></div>
+</div></section>
+</div>
+<main>
+<div class="tape" aria-hidden="true"><div class="track"></div></div>
+<section id="services" class="wrap block">
+<div class="hint">Направления</div>
+<div class="heading-row"><h2>Услуги и цены<sup>✳</sup></h2>
+<div class="mode" role="group" aria-label="Вид услуг">
+<button aria-pressed="true" data-view="cards"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg>Карточки</button>
+<button aria-pressed="false" data-view="rows"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Списком</button>
+</div></div><div id="list"></div></section>
+<section id="estimate" class="wrap block">
+<div class="hint">Калькулятор</div><h2>Сколько стоит<br>лечение?<sup>✳</sup></h2>
+<div class="estimate-layout"><div id="amounts"></div>
+<div class="receipt">
+<div class="receipt-title"><svg><use href="#logo"/></svg>Предварительный расчёт</div>
+<div id="items"></div>
+<div class="total"><b>Итого</b><output id="sum" aria-live="polite"></output></div>
+<p>Окончательную стоимость врач назовёт после осмотра. Снимки и коронки в расчёт не входят.</p>
+<button class="primary" data-book="5">Записаться на осмотр</button>
+<button id="clear-estimate">Сбросить расчёт</button></div></div></section>
+<section class="helper"><div class="wrap duo"><div><div class="hint">ИИ-ассистент</div><h2>С чего<br>начнём?</h2><p>Спросите о цене, подберите врача или запишитесь на приём прямо в чате.</p></div><div class="prompts"><svg><use href="#bot"/></svg>
+<button data-ask>Сколько стоит чистка зубов?</button>
+<button data-ask>Кто ставит брекеты?</button>
+<button data-ask>Запиши на осмотр завтра вечером</button>
+<button class="primary" data-chat>Задать свой вопрос</button>
+</div></div></section>
+<section id="visit" class="wrap block duo">
+<div><div class="hint">Знакомство</div><h2>Первый визит</h2>
+<div class="steps">
+<details name="visit" open><summary><span>01</span>Выбираем музыку<i></i></summary><p>Перед началом можно надеть наушники и включить свой плейлист. Предпочитаете тишину? Просто скажите об этом врачу.</p></details>
+<details name="visit"><summary><span>02</span>Обсуждаем и смотрим<i></i></summary><p>Расскажите, что вас беспокоит и какую улыбку вы хотите. Врач осмотрит зубы и дёсны, покажет на экране, на что стоит обратить внимание.</p></details>
+<details name="visit"><summary><span>03</span>Составляем план<i></i></summary><p>Вместе выберем вариант лечения. Вы узнаете, сколько понадобится визитов и сколько стоит каждый этап. Если нужны снимки, их стоимость обсудим отдельно.</p></details>
+</div><button class="primary" data-book="5">Записаться за 1 500 ₽</button>
+</div><div class="visit-photo"><img loading="lazy" src="visit.jpg" alt="Пациентка в розовых наушниках беседует с врачом"><span><svg><use href="#cal"/></svg>Первичная консультация</span></div>
+</section>
+<section class="shade"><div class="wrap duo">
+<div class="compare"><div class="before"></div><span>До</span><span>После</span>
+<div class="divider"><b><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M11 5L4 12L11 19M21 5L28 12L21 19"/></svg></b></div>
+<input type="range" min="0" max="100" value="50" aria-label="Сравнить оттенки улыбки"></div>
+<div><div class="hint">До и после</div><h2>Оттенок<br>улыбки</h2><p>Передвиньте разделитель, чтобы сравнить два оттенка эмали. Какой из них вам ближе?</p><small>ИИ-иллюстрация для демосайта. Реальный результат лечения может отличаться.</small><button class="primary" data-book="5">Обсудить с врачом</button></div>
+</div></section>
+<section id="doctors" class="wrap block"><div class="hint">Команда</div><h2>Наши врачи<sup>✳</sup></h2><div id="staff"></div></section>
+<section id="times" class="wrap">
+<div class="hint">Онлайн-запись</div><h2>Ближайшие окна</h2>
+<div class="schedule-box">
+<div class="schedule-head"><strong>Консультация · 1 500 ₽</strong><span>Демо · Время московское</span></div>
+<div id="dates" role="group" aria-label="День консультации"></div>
+<div id="windows" aria-live="polite"></div></div></section>
+<section id="about" class="wrap block duo"><img src="room.jpg" loading="lazy" alt="Светлый кабинет стоматологии с розовым креслом"><div><div class="hint">О клинике</div><h2>В вашем<br>ритме</h2><p>«Форма» — стоматология для взрослых в Хамовниках. Перед приёмом выбирайте, что вам ближе — наушники с любимым плейлистом или тишина.</p><p>На первой встрече обсудим, что вас беспокоит, проведём осмотр и составим план лечения с ценой каждого этапа.</p><button class="primary" data-book="5">Записаться на осмотр</button></div></section>
+<section id="radio"><div class="wrap block duo">
+<div class="turntable" aria-hidden="true">
+<svg class="disc" viewBox="0 0 400 400">
+<circle cx="200" cy="200" r="199" fill="#260d19"/>
+<g id="grooves" stroke="#573443" fill="none"></g>
+<circle cx="200" cy="200" r="83" fill="#ffb5cc"/>
+<path id="label" fill="none" d="M 141 200 A 59 59 0 1 1 259 200 A 59 59 0 1 1 141 200"/>
+<text font-size="16" font-family="Unbounded" font-weight="800" fill="#720c2a"><textPath href="#label" textLength="370">ФОРМА ✳ ФОРМА ✳ ФОРМА ✳ </textPath></text>
+<circle cx="200" cy="200" r="39" fill="#e6173e"/><circle cx="200" cy="200" r="9" fill="#fffaf6"/>
+</svg><svg class="vinyl-glint"><use href="#spark"/></svg><svg class="vinyl-glint"><use href="#spark"/></svg>
+</div><div><div class="hint">Радио «Форма»</div><h2>Что включим?</h2>
+<p>Примерьте саундтрек к визиту. Нажмите на трек, чтобы послушать его прямо здесь.</p>
+<div id="tracks"></div></div></div></section>
+<section class="wrap duo block" id="faq">
+<div><div class="hint">Вопросы и ответы</div><h2>Что важно<br>знать?</h2><button class="assistant" data-chat><svg><use href="#bot"/></svg>Спросить ассистента</button></div>
+<div>
+<details name="faq"><summary>Что входит в стоимость консультации?<i></i></summary><p>За 1 500 ₽ врач проведёт осмотр, ответит на вопросы и составит план лечения. При необходимости снимки оплачиваются отдельно.</p></details>
+<details name="faq"><summary>Можно выбрать конкретного врача?<i></i></summary><p>Да. Откройте раздел «Наши врачи» и нажмите «Записаться к врачу». Ассистент предложит услуги выбранного специалиста и свободное время.</p></details>
+<details name="faq"><summary>Принимаете ли вы детей?<i></i></summary><p>Мы работаем со взрослыми пациентами с 18 лет. Детского отделения в «Форме» нет.</p></details>
+<details name="faq"><summary>Как перенести или отменить визит?<i></i></summary><p>В чате напишите «Мои записи», выберите приём и нажмите «Перенести» или «Отменить запись». В демоверсии бронь доступна в том же браузере, где вы её создали.</p></details>
+<details name="faq"><summary>Как найти клинику?<i></i></summary><p>Москва, улица Остоженка, 42, метро «Парк культуры». Часы работы — с 9:00 до 21:00 каждый день, включая выходные. Адрес приведён для примера.</p></details>
+</div></section>
+<footer id="contacts"><div class="wrap"><a href="#" class="brand"><svg><use href="#logo"/></svg>форма</a><div>Москва, ул. Остоженка, 42<br>м. Парк культуры</div><div>Ежедневно<br>с 9:00 до 21:00</div><button class="primary" data-chat>Открыть чат</button></div>
+<aside class="wrap">Демосайт <a href="https://vanlav-sites.vercel.app">Vanlav Studio</a> · Клиника, врачи, адрес и цены вымышлены. Запись учебная.</aside></footer></main>
+<button class="float" data-chat aria-label="Открыть ИИ-ассистента" hidden><svg><use href="#bot"/></svg>ИИ-ассистент</button>
+<dialog aria-label="Чат с ассистентом"><div class="top"><svg><use href="#bot"/></svg><strong>ИИ-ассистент «Формы»</strong><button aria-label="Закрыть" id="close">×</button></div>
+<div class="note">Демо · Запись только в этом браузере. Не вводите личные данные.</div>
+<div id="log" aria-live="polite"></div><form><input maxlength="250" placeholder="Напишите вопрос…" aria-label="Сообщение" autocomplete="off" required><button aria-label="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 10 22 2l-8 20-3-9Z M11 13 22 2"/></svg></button></form></dialog>
+<dialog id="service-info" aria-labelledby="service-name">
+<button class="dismiss" aria-label="Закрыть услугу">×</button>
+<div class="preview"><div class="object"></div></div>
+<div class="info"><h3 id="service-name"></h3><strong id="cost"></strong><p id="description"></p>
+<div class="specialist"><i class="face"></i><div><b></b><small></small></div></div>
+<div id="soon"></div><button class="primary" id="more-dates">Все даты и время</button></div>
+</dialog></body></html>

@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+const read=file=>readFileSync('dist/'+file,'utf8')
+const embed=(file,type)=>'data:'+type+';base64,'+readFileSync('dist/'+file).toString('base64')
+const page=read('index.html').replace(/<meta property="og:image"[^>]+>/,'')
+  .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
+  .replace('<script defer src="app.js"></script>','')
+  .replace('favicon.svg',embed('favicon.svg','image/svg+xml'))
+  .replace(/(smile|team|room|visit|compare)\.jpg/g,f=>embed(f,'image/jpeg'))
+  .replace(/(tooth|objects)\.png/g,f=>embed(f,'image/png'))
+  .replace(/(Manrope|Unbounded)-(cyrillic|latin)\.woff2/g,f=>embed(f,'font/woff2'))
+  .replace('</body>',()=>'<script>'+read('app.js')+'</script><!--'+read('manrope-license.txt')+read('unbounded-license.txt')+'--></body>')
+writeFileSync('../Forma-Vanlav.html',page)
